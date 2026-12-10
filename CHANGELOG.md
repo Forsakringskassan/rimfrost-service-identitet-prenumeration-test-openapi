@@ -1,3 +1,19 @@
+## 0.1.0 (2026-12-10)
+
+### Features
+
+-  replace idtyp/idvarde with individ Idtyp in TriggerRequest, breaking wire format change (FKPOC-1608) ([60141](https://github.com/Forsakringskassan/rimfrost-service-identitet-prenumeration-test-openapi/commit/601414af9c66d3d) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  **deps**  update jackson monorepo ([82bab](https://github.com/Forsakringskassan/rimfrost-service-identitet-prenumeration-test-openapi/commit/82baba019a14670) renovate[bot])  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([64f9b](https://github.com/Forsakringskassan/rimfrost-service-identitet-prenumeration-test-openapi/commit/64f9b83eb1a8870) renovate[bot])  
+### Other changes
+
+
 ## 0.0.2 (2026-11-06)
 
 ### Bug Fixes

@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.0
 info:
   title: Identitet-prenumeration Test API
   version: 1.0.0
@@ -15,7 +15,7 @@ paths:
       operationId: triggerIdentitetDataChanged
       summary: Trigga ett identitet-data-changed event manuellt
       description: |
-        Publicerar ett identitet-data-changed event för en given `idtyp`/`idvarde`-kombination.
+        Publicerar ett identitet-data-changed event för individen i `individ` (`typId`/`varde`).
       requestBody:
         required: true
         content:
@@ -26,27 +26,38 @@ paths:
               personnummer:
                 summary: Trigga event för personnummer
                 value:
-                  idtyp: PERSONNUMMER
-                  idvarde: "19850101-1234"
+                  individ:
+                    typId: "c5f2e2b4-9143-4160-8f4b-30c172f0ac05"
+                    varde: "19850101-1234"
       responses:
         '204':
           description: Event publicerat
         '400':
-          description: Ogiltigt format på idtyp eller idvarde
+          description: Ogiltig request, t.ex. att individ, typId eller varde saknas
 
 components:
   schemas:
     TriggerRequest:
       type: object
       required:
-        - idtyp
-        - idvarde
+        - individ
       properties:
-        idtyp:
+        individ:
+          $ref: '#/components/schemas/Idtyp'
+          description: Identiteten för den individ som eventet ska publiceras för
+
+    Idtyp:
+      type: object
+      properties:
+        typId:
           type: string
-          description: Typ av identifierare
-          example: PERSONNUMMER
-        idvarde:
+          description: Unikt ID som identifierar vilken typ av värde som anges
+        varde:
           type: string
-          description: Identifieringsvärde
-          example: "19850101-1234"
+          description: ID-värde som identifieras av typ
+      required:
+        - typId
+        - varde
+      example:
+        typId: "c5f2e2b4-9143-4160-8f4b-30c172f0ac05"
+        varde: "19850101-1234"
